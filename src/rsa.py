@@ -1,4 +1,5 @@
 import random
+import secrets
 from utils import Utils
 
 class RSA:
@@ -36,21 +37,20 @@ class RSA:
         return True
 
     def get_prime(bits):
-        p = random.getrandbits(bits)
-
         while True:
+            # Bit mais alto ligado garante o tamanho de n; bit mais baixo ligado, que p é ímpar
+            p = secrets.randbits(bits) | (1 << (bits - 1)) | 1
+
             if RSA.miller_rabin_test(p):
                 return p
-
-            p = random.getrandbits(bits)
     
     def get_keys():
         p = RSA.get_prime(1024)
         q = RSA.get_prime(1024)
 
         while p == q:
-            p = get_prime(1024)
-            q = get_prime(1024)
+            p = RSA.get_prime(1024)
+            q = RSA.get_prime(1024)
 
         n = p*q
         phi = (p-1)*(q-1)
