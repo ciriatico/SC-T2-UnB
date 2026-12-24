@@ -34,6 +34,10 @@ class OAEP:
         mlen = len(bm)
         lhash = OAEP.sha1(label)
         hlen = len(lhash)
+        max_len = k - 2 * hlen - 2
+
+        if mlen > max_len:
+            raise ValueError(f"Mensagem longa demais para RSA-OAEP: {mlen} bytes (máximo: {max_len}).")
 
         ps = b'\x00' * (k - mlen - 2 * hlen - 2)
         db = lhash + ps + b'\x01' + bm
